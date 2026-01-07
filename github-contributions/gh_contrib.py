@@ -5,7 +5,6 @@ GitHub Contributions CLI - View user contribution statistics per repository for 
 
 import json
 import subprocess
-import sys
 from datetime import datetime, timedelta
 from typing import Optional
 
