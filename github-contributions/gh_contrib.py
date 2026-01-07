@@ -367,6 +367,7 @@ def stats(
     table.add_column("Issues", justify="right", style="yellow")
     table.add_column("PRs", justify="right", style="magenta")
     table.add_column("Reviews", justify="right", style="blue")
+    table.add_column("Total", justify="right", style="bold white")
 
     # Sort by total contributions descending
     sorted_repos = sorted(
@@ -378,17 +379,20 @@ def stats(
     totals = {"commits": 0, "issues": 0, "prs": 0, "reviews": 0}
 
     for repo_name, counts in sorted_repos:
+        row_total = sum(counts.values())
         table.add_row(
             repo_name,
             str(counts["commits"]),
             str(counts["issues"]),
             str(counts["prs"]),
             str(counts["reviews"]),
+            str(row_total),
         )
         for key in totals:
             totals[key] += counts[key]
 
     # Add totals row
+    grand_total = sum(totals.values())
     table.add_section()
     table.add_row(
         "[bold]Total[/bold]",
@@ -396,6 +400,7 @@ def stats(
         f"[bold]{totals['issues']}[/bold]",
         f"[bold]{totals['prs']}[/bold]",
         f"[bold]{totals['reviews']}[/bold]",
+        f"[bold]{grand_total}[/bold]",
     )
 
     console.print()
